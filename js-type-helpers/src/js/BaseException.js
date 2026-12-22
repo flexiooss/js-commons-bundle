@@ -1,4 +1,4 @@
-import {isArrowFunction, isNull, TypeCheck} from '../../../assert/index.js'
+import {isArrowFunction, isFunction, isNull, TypeCheck} from '../../../assert/index.js'
 
 export class BaseException extends Error {
   /**
@@ -21,11 +21,8 @@ export class BaseException extends Error {
    * @param {...*} params
    */
   constructor(message = null, code = null, cause = null, ...params) {
-    if (!isNull(cause)) {
-      super({cause: cause}, ...params)
-    } else {
-      super(...params)
-    }
+    // No native `cause` option: its own property would hide the cause() method, which toJSON() calls
+    super(...params)
     if (isArrowFunction(message)) {
       message = message.call(null)
     }
@@ -91,13 +88,25 @@ export class BaseException extends Error {
   }
 
   /**
+   * JSON.stringify gives `{}` for a native error, whose properties are not enumerable.
+   * @return {?Error|*}
+   */
+  #causeToJSON() {
+    const cause = this.cause()
+    if (cause instanceof Error && !isFunction(cause.toJSON)) {
+      return {name: cause.name, message: cause.message, trace: cause.stack ?? ''}
+    }
+    return cause
+  }
+
+  /**
    * @return {{date, realName: string, trace: string, name: string, message: string}}
    */
   toJSON() {
     return {
       date: this.date(),
       code: this.code(),
-      cause: this.cause(),
+      cause: this.#causeToJSON(),
       realName: this.realName(),
       name: this.name,
       message: this.toString(),

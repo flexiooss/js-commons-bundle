@@ -57,6 +57,22 @@ export class TestBaseException extends TestCase {
     assert.doesNotThrow(() => JSON.stringify(json))
   }
 
+  testToJSONKeepsTheDetailsOfANativeCause() {
+    const cause = new TypeError('native')
+    const error = new MyException('2', 13, cause)
+    const json = JSON.parse(JSON.stringify(error))
+
+    assert.deepStrictEqual(json.cause, {name: 'TypeError', message: 'native', trace: cause.stack})
+    assert.strictEqual(error.cause(), cause, 'the cause itself is unchanged')
+  }
+
+  testToJSONKeepsACauseThatIsNotAnError() {
+    const cause = {status: 400}
+
+    assert.strictEqual(new MyException('2', 13, cause).toJSON().cause, cause)
+    assert.strictEqual(new MyException('2').toJSON().cause, null)
+  }
+
   testRealNameMustBeOverridden() {
     assert.throws(() => new BaseException('test').toString())
   }
