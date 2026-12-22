@@ -11,7 +11,7 @@ export const hotLogFormater = (Base) => {
      * @return {string}
      */
     format(log) {
-      NotOverrideException.FROM_INTERFACE('HotLogFormater')
+      throw NotOverrideException.FROM_INTERFACE('HotLogFormater')
     }
   }
 

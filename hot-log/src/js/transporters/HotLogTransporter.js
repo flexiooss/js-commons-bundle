@@ -11,49 +11,49 @@ export const hotLogTransporter = (Base) => {
      * @return {HotLogTransporter}
      */
     levelTrace() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
      * @return {HotLogTransporter}
      */
     levelDebug() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
      * @return {HotLogTransporter}
      */
     levelInfo() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
      * @return {HotLogTransporter}
      */
     levelWarn() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
      * @return {HotLogTransporter}
      */
     levelError() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
      * @return {HotLogTransporter}
      */
     levelFatal() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
      * @return {?HotLogLevel}
      */
     threshold() {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
 
     /**
@@ -62,7 +62,7 @@ export const hotLogTransporter = (Base) => {
      * @return {Promise<void>}
      */
    async commit(log, threshold) {
-      NotOverrideException.FROM_INTERFACE('HotLogTransporter')
+      throw NotOverrideException.FROM_INTERFACE('HotLogTransporter')
     }
   }
 

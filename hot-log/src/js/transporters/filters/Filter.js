@@ -11,7 +11,7 @@ export const filter = (Base) => {
      * @return {boolean}
      */
     match(log) {
-      NotOverrideException.FROM_INTERFACE('Filter')
+      throw NotOverrideException.FROM_INTERFACE('Filter')
     }
 
   }
