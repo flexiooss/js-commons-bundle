@@ -1,7 +1,6 @@
 import {TestCase} from '@flexio-oss/code-altimeter-js'
 import {
   filterObject, hasProperties,
-  maxKey,
   sortObject, deepKeyResolverByPath, deepKeyAssignerByPath, deepMerge
 } from '../js/objectHelpers.js'
 

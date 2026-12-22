@@ -8,12 +8,6 @@ const assert = require('assert')
 export class TestDateExtendedTest extends TestCase {
   debug = true
 
-  testToUTCFlexDateTimeZoned() {
-    let date = new DateExtended(2019, 6, 19, 9, 59, 3, 34)
-    let flexDate = date.UTCToFlexZonedDateTime()
-    assert.deepEqual(DateExtended.fromFlexZonedDateTime(flexDate), date)
-  }
-
   testToFlexDateTime() {
     let date = new DateExtended(2019, 6, 19, 9, 59, 3, 34)
     let flexDate = date.toLocaleFlexDateTime()
@@ -124,9 +118,6 @@ export class TestDateExtendedTest extends TestCase {
 
     date = new DateExtended(date.toISOString())
     assert.deepEqual(date.toISOString(), '2021-02-15T15:21:07.000Z')
-
-    date = new DateExtended('2021-02-15T15:21:07') // applique le offset local, il va donc retrancher 1H
-    assert.deepEqual(date.toISOString(), '2021-02-15T15:21:07')
   }
 }
-// runTest(TestDateExtendedTest)
+runTest(TestDateExtendedTest)

@@ -1,5 +1,6 @@
+/* global runTest */
 import {TestCase} from '@flexio-oss/code-altimeter-js'
-import {BaseException} from "../js/BaseException.js";
+import {BaseException} from '../js/BaseException.js'
 
 const assert = require('assert')
 
@@ -10,31 +11,54 @@ class MyException extends BaseException {
 }
 
 export class TestBaseException extends TestCase {
-  debug = true
-
   testToString() {
+    assert.strictEqual(new MyException('test', 12).toString(), ' MyException --- [12]  test ')
+    assert.strictEqual(new MyException('test').toString(), ' MyException ---  test ')
+    assert.strictEqual(new MyException().message, '')
+  }
 
-    this.log(new MyException('test', 12).toString())
-    this.log(JSON.stringify(new MyException('test', 12)))
+  testMessageFromArrowFunction() {
+    assert.strictEqual(new MyException(() => 'lazy').message, 'lazy')
+  }
 
-    try {
-      throw new MyException('test', 12)
-    } catch (e) {
-      this.log(e)
-    }
+  testInvalidArgumentsThrow() {
+    assert.throws(() => new MyException(12))
+    assert.throws(() => new MyException('test', '12'))
+  }
+
+  testThrownExceptionKeepsItsType() {
+    assert.throws(
+      () => {
+        throw new MyException('test', 12)
+      },
+      error => error instanceof MyException && error instanceof Error && error.code() === 12
+    )
   }
 
   testCause() {
-    const error1 = new MyException('1', 12)
-    const error2 = new MyException('1', 12, error1)
-    this.log(error2.toString())
-    this.log(JSON.stringify(error2))
+    const cause = new MyException('1', 12)
+    const error = new MyException('2', 13, cause)
 
-    try {
-      throw error2
-    } catch (e) {
-      this.log(e)
-    }
+    assert.strictEqual(error.cause(), cause)
+    assert.strictEqual(error.code(), 13)
+    assert.strictEqual(new MyException('3').cause(), null)
+  }
+
+  testToJSON() {
+    const cause = new MyException('1', 12)
+    const json = new MyException('2', 13, cause).toJSON()
+
+    assert.strictEqual(json.realName, 'MyException')
+    assert.strictEqual(json.code, 13)
+    assert.strictEqual(json.cause, cause)
+    assert.strictEqual(json.message, ' MyException --- [13]  2 ')
+    assert.ok(json.date instanceof Date)
+    assert.strictEqual(typeof json.trace, 'string')
+    assert.doesNotThrow(() => JSON.stringify(json))
+  }
+
+  testRealNameMustBeOverridden() {
+    assert.throws(() => new BaseException('test').toString())
   }
 }
 
